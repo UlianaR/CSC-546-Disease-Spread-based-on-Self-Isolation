@@ -1,0 +1,1 @@
+# CSC-546-Disease-Spread-based-on-Self-Isolation

@@ -1,6 +1,7 @@
 from scipy.optimize import brentq
 from node import Node
 from edge import Edge
+import numpy as np
 
 class Household:
 
@@ -25,7 +26,7 @@ class Household:
 
     # compute expected value of the Zero truncated Poisson distribution.
     def truncated_mean(self, lam):
-        return lam / (1 - self.rng.exp(-lam))
+        return lam / (1 - np.exp(-lam))
 
 
     # obtain the lambda for a zero truncated poisson distribution
@@ -47,13 +48,15 @@ class Household:
         # use zero-truncated poisson distribution to avoid 
         # households of size 0.
         lam = self.get_zero_truncated_lam()
-        num_household_members = self.rng.poisson(lam = lam)
+        num_household_members = 0
+        while num_household_members == 0:
+            num_household_members = self.rng.poisson(lam=lam)
 
         # create node for each household member,
         # and edge to each existing household member.
-        for n in range(len(num_household_members)):
+        for n in range(num_household_members):
             # create node
-            node = Node(num_household_members - 1)
+            node = Node(num_household_members - 1, (self.household_id, n))
             self.members.append(node)
 
             # add edges to existing members.

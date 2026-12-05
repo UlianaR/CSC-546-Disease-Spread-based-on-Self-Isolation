@@ -1,4 +1,6 @@
 from scipy.optimize import brentq
+from node import Node
+from edge import Edge
 
 class Household:
 
@@ -14,7 +16,9 @@ class Household:
         self.avg_household_weight = avg_household_weight
         self.avg_household_size = avg_household_size
         self.rng = rng
+
         self.members = []
+        self.edges = []
 
         self.construct_household()
 
@@ -36,7 +40,8 @@ class Household:
         return lam
 
 
-# create a household with fully interconnected nodes.
+    # create a household with fully interconnected nodes.
+    # return edges within household.
     def construct_household(self):
 
         # use zero-truncated poisson distribution to avoid 
@@ -48,10 +53,14 @@ class Household:
         # and edge to each existing household member.
         for n in range(len(num_household_members)):
             # create node
-            node = Node()
+            node = Node(num_household_members - 1)
             self.members.append(node)
 
             # add edges to existing members.
             for m in range(len(self.members)-1):
-                edge = Edge(node, self.members[m], self.avg_household_weight)
-                edges.append(edge)
+                edge = Edge(node, self.members[m], self.rng, self.avg_household_weight)
+                self.edges.append(edge)
+
+    # return edges of household.
+    def get_edges(self):
+        return self.edges

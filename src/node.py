@@ -1,0 +1,12 @@
+from disease_states import DiseaseState
+
+class Node:
+
+    def __init__(self, num_connections):
+
+        self.num_connections = num_connections
+
+        self.state = DiseaseState.SUSCEPTIBLE
+        self.time_of_next_change = float('inf') # clock time of next state change
+        prev_status = DiseaseState.SUSCEPTIBLE
+        self.isolating = 0 # 0 if not isolating, 1 if isolating.

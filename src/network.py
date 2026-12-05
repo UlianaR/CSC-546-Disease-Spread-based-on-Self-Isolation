@@ -42,7 +42,11 @@ class Network:
         for h in range(self.num_households):
 
             # construct a household.
-            household = Household(h, self.avg_household_weight, self.avg_household_size, self.rng)
+            household = Household(h, 
+                                  self.avg_household_weight,
+                                  self.avg_household_size,
+                                  self.rng,
+                                  self.avg_node_connections)
 
             # save household, nodes, and edges.
             self.households[h] = household
@@ -50,23 +54,8 @@ class Network:
             self.edges = self.edges + household.get_edges()
 
         # for each node, add some cross-household connections.
-        for node in self.nodes:
-            self.add_community_connections(node)
-
-
-        # test
-        # random node,
-        rand_node = self.rng.choice(self.nodes)
-        print("NODE:")
-        print("num connections: " + str(rand_node.num_connections))
-        print("id: " + str(rand_node.id))
-        # random edge,
-        rand_edge = self.rng.choice(self.edges)
-        print("\nEDGE:")
-        print("node 1 id: " + str(rand_edge.node1.id))
-        print("node 2 id: " + str(rand_edge.node2.id))
-        print("weight: " + str(rand_edge.weight))
-        # test
+        self.add_community_connections()
+ 
 
 
     # check if an edge between two nodes exists.
@@ -81,26 +70,41 @@ class Network:
 
 
     # add connections to members outside the household.
-    def add_community_connections(self, node):
-        num_connections = round(self.rng.poisson(lam = self.avg_node_connections))
-        num_community_connections = num_connections - node.num_connections
+    def add_community_connections(self):
 
-        # randomly select nodes to connect to.
-        if (num_community_connections > 0):
-            for connection in range(num_community_connections):
-                node2_selected = 0
-                num_iterations = 0
-                while (node2_selected != 1):
-                    node2 = self.rng.choice(self.nodes)
-                    if (self.has_edge(node, node2) == False):
-                        # edge between current node and random node does not exist.
-                        edge = Edge(node, node2, self.rng, self.avg_community_weight)
-                        self.edges.append(edge)
-                        node2_selected = 1
-                    # throw error if too many iterations.
-                    if (num_iterations >= len(self.nodes)):
-                        raise ValueError("Insufficient nodes to fufill connection parameters.")
-                    num_iterations += 1
+        # set list of nodes with remaining connections.
+        nodes_left = [
+            node for node in self.nodes
+            if node.target_connections > 0
+        ]
+
+        # track number of consecutive iterations without progress to stop
+        # trying to match nodes.
+        iterations_without_progress = 0
+        max_iterations_without_progress = 100
+
+        # pick 2 nodes at random to form an edge.
+        while (len(nodes_left) >= 2 and iterations_without_progress < max_iterations_without_progress):
+            node1 = self.rng.choice(nodes_left)
+            node2 = self.rng.choice(nodes_left)
+
+            # check that both nodes are not the same and do not have a connecting edge.
+            if (node1.id != node2.id and not self.has_edge(node1, node2)):
+                # create new edge.
+                edge = Edge(node1, node2, self.rng, self.avg_community_weight)
+                self.edges.append(edge)
+                iterations_without_progress = 0
+                # remove nodes from remaining list they have no more connections left.
+                node1.target_connections -= 1
+                node2.target_connections -= 1
+                if (node1.target_connections <= 0):
+                    nodes_left.remove(node1)
+                if (node2.target_connections <= 0):
+                    nodes_left.remove(node2)
+            else:
+                # no progress made.
+                iterations_without_progress += 1
+
 
 
     # visualize network.

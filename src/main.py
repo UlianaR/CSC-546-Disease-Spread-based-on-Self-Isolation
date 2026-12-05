@@ -1,7 +1,7 @@
 from network import Network
 
 # Network parameters
-NUM_HOUSEHOLDS = 8 #min. 8, set as large as our computer can handle
+NUM_HOUSEHOLDS = 1000 #set as large as our computer can handle
 AVG_HOUSEHOLD_SIZE = 2.4
 AVG_CONNECTIONS = 12
 
@@ -34,7 +34,7 @@ def main():
                        SEED)
 
 
-    network1.visualize()
+    #network1.visualize()
 
 
 if __name__ == "__main__":

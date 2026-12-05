@@ -9,7 +9,8 @@ class Household:
                  household_id,
                  avg_household_weight,
                  avg_household_size,
-                 rng
+                 rng,
+                 avg_node_connections
                  ):
 
         # parameters
@@ -17,6 +18,7 @@ class Household:
         self.avg_household_weight = avg_household_weight
         self.avg_household_size = avg_household_size
         self.rng = rng
+        self.avg_node_connections = avg_node_connections
 
         self.members = []
         self.edges = []
@@ -56,7 +58,7 @@ class Household:
         # and edge to each existing household member.
         for n in range(num_household_members):
             # create node
-            node = Node(num_household_members - 1, (self.household_id, n))
+            node = Node(num_household_members - 1, (self.household_id, n), self.rng, self.avg_node_connections)
             self.members.append(node)
 
             # add edges to existing members.

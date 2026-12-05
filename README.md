@@ -99,3 +99,16 @@ For the distributions of the times for the E, P, and I periods, we implemented a
 	file = {Full Text PDF:C\:\\Users\\kiska\\Zotero\\storage\\TZ7N7AEN\\CHONG et al. - 2014 - Estimating the incidence reporting rates of new influenza pandemics at an early stage using travel d.pdf:application/pdf},
 }
 
+Computed the transmission rate per hour based on a study's per-minute transmission rate.
+
+@article{haber2007,
+	title = {Effectiveness of {Interventions} to {Reduce} {Contact} {Rates} during a {Simulated} {Influenza} {Pandemic}},
+	volume = {13},
+	issn = {1080-6040},
+	url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC2725959/},
+	doi = {10.3201/eid1304.060828},
+	month = apr,
+	year = {2007},
+	pages = {581--589},
+	file = {Full Text PDF:C\:\\Users\\kiska\\Zotero\\storage\\EEC39ID6\\Haber et al. - 2007 - Effectiveness of Interventions to Reduce Contact Rates during a Simulated Influenza Pandemic.pdf:application/pdf},
+}

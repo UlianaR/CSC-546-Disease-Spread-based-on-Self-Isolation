@@ -10,6 +10,7 @@ AVG_CONNECTIONS = 12
 # outside of their home.
 AVG_HOUSEHOLD_WEIGHT = 16.8
 AVG_COMMUNITY_WEIGHT = 7.2
+BASE_TRANSMISSION_PROBABILITY = 0.0366 # per hour
 
 # Disease parameters
 MEAN_LATENT_PERIOD = 0.9 # for Exposed state
@@ -44,7 +45,8 @@ def main():
                                 MEAN_LATENT_PERIOD,
                                 MEAN_PRESYMPTOMATIC_PERIOD,
                                 MEAN_INFECTIOUS_PERIOD,
-                                STANDARD_DEVIATION)
+                                STANDARD_DEVIATION,
+                                BASE_TRANSMISSION_PROBABILITY)
 
     print("disease spread sim. complete! ") #test
 

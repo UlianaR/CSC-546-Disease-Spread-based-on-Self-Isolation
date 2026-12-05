@@ -18,7 +18,8 @@ AVG_COMMUNITY_WEIGHT = 7.2
 
 # Experiment parameters
 # NUM_RUNS = 10
-SEED = 42
+NETWORK_SEED = 42
+SIMULATION_SEED = 546
 # MAX_SIMULATION_DAYS = 365
 
 
@@ -31,10 +32,14 @@ def main():
                        AVG_HOUSEHOLD_WEIGHT,
                        AVG_CONNECTIONS,
                        AVG_COMMUNITY_WEIGHT,
-                       SEED)
-
+                       NETWORK_SEED)
 
     #network1.visualize()
+
+    # start disease spread sim. with defined probability of staying home.
+    disease_spread = DiseaseSpread(network1, 0.5, SIMULATION_SEED)
+
+    print("disease spread sim. complete! ") #test
 
 
 if __name__ == "__main__":

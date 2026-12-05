@@ -6,9 +6,15 @@ class Node:
 
         # for disease spread simulation.
         self.state = DiseaseState.SUSCEPTIBLE
-        self.time_of_next_change = float('inf') # clock time of next state change
-        prev_status = DiseaseState.SUSCEPTIBLE
+        prev_state = DiseaseState.SUSCEPTIBLE
         self.isolating = 0 # 0 if not isolating, 1 if isolating.
+
+        self.time_of_next_change = []
+        self.time_of_next_change[0] = 0 # always 0
+        self.time_of_next_change[1] = float('inf') # time of change from E to P
+        self.time_of_next_change[2] = float('inf') # time of change from P to I
+        self.time_of_next_change[3] = float('inf') # time of change from I to R
+
 
         # for network building.
         self.avg_node_connections = avg_node_connections

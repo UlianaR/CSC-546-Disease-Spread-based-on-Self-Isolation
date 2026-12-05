@@ -12,9 +12,10 @@ AVG_HOUSEHOLD_WEIGHT = 16.8
 AVG_COMMUNITY_WEIGHT = 7.2
 
 # Disease parameters
-# MEAN_LATENT_PERIOD = 2.0
-# MEAN_PRESYMPTOMATIC_PERIOD = 1.0
-# MEAN_INFECTIOUS_PERIOD = 4.0
+MEAN_LATENT_PERIOD = 0.9 # for Exposed state
+MEAN_PRESYMPTOMATIC_PERIOD = 0.7 # for Presymtomatic state
+MEAN_INFECTIOUS_PERIOD = 2 # for Infectious state
+STANDARD_DEVIATION = 0.5
 
 # Experiment parameters
 # NUM_RUNS = 10
@@ -33,11 +34,17 @@ def main():
                        AVG_CONNECTIONS,
                        AVG_COMMUNITY_WEIGHT,
                        NETWORK_SEED)
-
     #network1.visualize()
 
     # start disease spread sim. with defined probability of staying home.
-    disease_spread = DiseaseSpread(network1, 0.5, SIMULATION_SEED)
+    probability_to_stay_home = 0.5
+    disease_spread = DiseaseSpread(network1,
+                                probability_to_stay_home,
+                                SIMULATION_SEED,
+                                MEAN_LATENT_PERIOD,
+                                MEAN_PRESYMPTOMATIC_PERIOD,
+                                MEAN_INFECTIOUS_PERIOD,
+                                STANDARD_DEVIATION)
 
     print("disease spread sim. complete! ") #test
 

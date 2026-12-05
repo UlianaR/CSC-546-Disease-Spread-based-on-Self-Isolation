@@ -62,3 +62,40 @@ broad average times that people spend at home vs out of home in their day.
 	pages = {124010},
 	file = {ScienceDirect Full Text PDF:C\:\\Users\\kiska\\Zotero\\storage\\RMGSJYDQ\\Caicedo Roa et al. - 2026 - Environmental time-activity patterns from 2019 to 2025 changing patterns of exposure to different e.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\kiska\\Zotero\\storage\\C8FIFZCK\\S0013935126003385.html:text/html},
 }
+
+
+
+For the average times for the latent period (E), pre-symtomatic infectious period (P), and symptomatic period (I), we used the averages obtained from this study.
+
+@article{chan2024,
+	title = {Estimating the generation time for influenza transmission using household data in the {United} {States}},
+	url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11370535/},
+	doi = {10.1101/2024.08.17.24312064},
+	urldate = {2026-12-05},
+	journal = {medRxiv},
+	author = {Chan, Louis Yat Hin and Morris, Sinead E. and Stockwell, Melissa S. and Bowman, Natalie M. and Asturias, Edwin and Rao, Suchitra and Lutrick, Karen and Ellingson, Katherine D. and Nguyen, Huong Q. and Maldonado, Yvonne and McLaren, Son H. and Sano, Ellen and Biddle, Jessica E. and Smith-Jeffcoat, Sarah E. and Biggerstaff, Matthew and Rolfes, Melissa A. and Talbot, H. Keipp and Grijalva, Carlos G. and Borchering, Rebecca K. and Mellis, Alexandra M.},
+	month = aug,
+	year = {2024},
+	pages = {2024.08.17.24312064},
+	file = {Full Text PDF:C\:\\Users\\kiska\\Zotero\\storage\\27AYXD6T\\Chan et al. - 2024 - Estimating the generation time for influenza transmission using household data in the United States.pdf:application/pdf},
+}
+
+
+For the distributions of the times for the E, P, and I periods, we implemented a Gamma distribution with half day standard deviation as described in the following:
+
+@article{chong2014,
+	title = {Estimating the incidence reporting rates of new influenza pandemics at an early stage using travel data from the source country},
+	volume = {142},
+	issn = {0950-2688},
+	url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC3975527/},
+	doi = {10.1017/S0950268813002550},
+	number = {5},
+	urldate = {2026-12-05},
+	journal = {Epidemiology and Infection},
+	author = {CHONG, K. C. and FONG, H. F. and ZEE, C. Y.},
+	month = may,
+	year = {2014},
+	pages = {955--963},
+	file = {Full Text PDF:C\:\\Users\\kiska\\Zotero\\storage\\TZ7N7AEN\\CHONG et al. - 2014 - Estimating the incidence reporting rates of new influenza pandemics at an early stage using travel d.pdf:application/pdf},
+}
+

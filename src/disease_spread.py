@@ -46,15 +46,33 @@ class DiseaseSpread:
     # to be E while all others are in their default state S.
     def introduce_disease(self):
         sick_node = self.rng.choice(self.network.nodes)
-        self.set_S_to_E(sick_node)
+        sick_node.set_S_to_E(self.e_shape, self.e_scale, self.sim_time)
+        self.num_sick += 1
+
+        # node is already E at sim. time 0, so encode its time of next change accordingly.
+        sick_node.time_of_next_change = sick_node.time_of_next_change - 1
+
+        # if time of change is less than 0 (node is not meant to update for time 1), change states right away.
+        if (sick_node.time_of_next_change < 0):
+            sick_node.set_E_to_P(self.p_shape, self.p_scale, self.sim_time)
+            sick_node.time_of_next_change = sick_node.time_of_next_change - 1
+        if (sick_node.time_of_next_change < 0):
+            sick_node.set_P_to_I(self.i_shape, self.i_scale, self.sim_time)
+            sick_node.time_of_next_change = sick_node.time_of_next_change - 1
+        if (sick_node.time_of_next_change < 0):
+            sick_node.set_I_to_R()
+            self.num_sick -= 1
+
 
 
     # determine if current node is infectious
-    # current node status depends on if we have already iterated through the node or not.
     # node iteration is done over a sorted node list.
-    def is_infectious(curr_node, check_node):
+    # if curr_node comes after check_node, then use check_node's previous status as it has already
+    # been updated for the next day.
+    # if curr_node comes before check_node, then use check_node's current status.
+    def is_infectious(self, curr_node, check_node):
 
-        status = DiseaseState.SUSCEPTIBLE
+        state = DiseaseState.SUSCEPTIBLE
 
         # get current iteration values.
         curr_household_id = curr_node.id[0]
@@ -68,14 +86,14 @@ class DiseaseSpread:
         if ((curr_household_id > check_household_id) 
             or (curr_household_id == check_household_id and curr_member_id > check_member_id)):
                 # node has already been updated for the day, so use prev_status.
-                status = check_node.prev_status
+                state = check_node.prev_state
         else:
             # node has not been updated yet, use current status
-            status = check_node.status
+            state = check_node.state
 
 
         # if status is contagious, return 1.
-        if (status == DiseaseState.PRESYMPTOMATIC or status == DiseaseState.INFECTIOUS):
+        if (state == DiseaseState.PRESYMPTOMATIC or state == DiseaseState.INFECTIOUS):
             return 1
 
         return 0
@@ -99,6 +117,7 @@ class DiseaseSpread:
         for edge in edges:
             probability += self.base_transmission_probability * edge.weight
 
+
         return probability
 
         
@@ -110,24 +129,31 @@ class DiseaseSpread:
     def updateState(self, node):
 
         update_edges = 0
+        updated = 0
+
+        # in case a node skips a few states, keep track of its actual prev. state here.
+        prev = node.state
     
         # if state is SUSCEPTIBLE
         if (node.state == DiseaseState.SUSCEPTIBLE):
             prob_of_getting_sick = self.get_prob_of_getting_sick(node)
             caught_disease = int(self.rng.random() < prob_of_getting_sick)
             if caught_disease:
-                node.set_S_to_E(self.e_shape, self.e_scale)
+                updated = 1
+                node.set_S_to_E(self.e_shape, self.e_scale, self.sim_time)
                 self.num_sick += 1
 
         # if state is EXPOSED
         if (node.state == DiseaseState.EXPOSED):
-            if (node.time_next_change == self.sim_time):
-                node.set_E_to_P(self.p_shape, self.p_scale)
+            if (node.time_of_next_change == self.sim_time):
+                updated = 1
+                node.set_E_to_P(self.p_shape, self.p_scale, self.sim_time)
 
         # if state is PRESYMPTOMATIC
         if (node.state == DiseaseState.PRESYMPTOMATIC):
-            if (node.time_next_change == self.sim_time):
-                node.set_P_to_I(self.i_shape, self.i_scale)
+            if (node.time_of_next_change == self.sim_time):
+                updated = 1
+                node.set_P_to_I(self.i_shape, self.i_scale, self.sim_time)
 
                 # determine if person stays home.
                 stays_home = int(self.rng.random() < self.prob_of_staying_home)
@@ -137,18 +163,21 @@ class DiseaseSpread:
 
         # if state is INFECTIOUS
         if (node.state == DiseaseState.INFECTIOUS):
-            if (node.time_next_change == self.sim_time):
+            if (node.time_of_next_change == self.sim_time):
                 if (node.staying_home == 1):
                     node.staying_home = 0
                     update_edges = 1
+                updated = 1
                 node.set_I_to_R()
                 self.num_sick -= 1
 
         # do nothing if state is RECOVERED
 
-        # ensure that prev. node is updated to the current one.
-        if (node.prev_node != node.node):
-            node.prev_node = node.node
+        # set prev. state based on if node was updated or not.
+        if (updated == 0):
+            node.prev_state = node.state
+        elif(updated == 1):
+            node.prev_state = prev
 
         return update_edges
 
@@ -170,10 +199,10 @@ class DiseaseSpread:
                 if (edge.node1.id[0] != edge.node2.id[0]):
                     # nodes are not from the same household.
                     # if node status is I, set weights to cross-household edges to 0.
-                    if (node.status == DiseaseState.INFECTIOUS):
+                    if (node.state == DiseaseState.INFECTIOUS):
                         edge.weight = 0
                     # if node status is R, set weights to cross-household edges back to their default.
-                    elif (node.status == DiseaseState.RECOVERED):
+                    elif (node.state == DiseaseState.RECOVERED):
                         edge.weight = edge.default_weight
                
 
@@ -188,6 +217,7 @@ class DiseaseSpread:
         # iterate until no one is sick.
         while (self.num_sick > 0):
 
+            
             node_edges_to_update = []
 
             # update state of each node.
@@ -204,6 +234,14 @@ class DiseaseSpread:
 
             # increase time.
             self.sim_time += 1
+
+        return self.sim_time
+
+
+
+
+    def get_total_sim_time(self):
+        return self.sim_time
 
 
 

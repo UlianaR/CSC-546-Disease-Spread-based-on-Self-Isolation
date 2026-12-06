@@ -1,40 +1,56 @@
 from network import Network
+from disease_spread import DiseaseSpread
 
 # Network parameters
-NUM_HOUSEHOLDS = 1000 #set as large as our computer can handle
-AVG_HOUSEHOLD_SIZE = 2.4
-AVG_CONNECTIONS = 12
+NUM_HOUSEHOLDS = 1000 # default: 1000
+AVG_HOUSEHOLD_SIZE = 2.4 # default: 2.4
+AVG_CONNECTIONS = 12 # default: 12
+NETWORK_SEED = 42
 
 # Contact parameters
 # Weights based on statistic that people who work in-person spend ~30% of their time
 # outside of their home.
 AVG_HOUSEHOLD_WEIGHT = 16.8
 AVG_COMMUNITY_WEIGHT = 7.2
+BASE_TRANSMISSION_PROBABILITY = 0.0366 # per hour
 
 # Disease parameters
-# MEAN_LATENT_PERIOD = 2.0
-# MEAN_PRESYMPTOMATIC_PERIOD = 1.0
-# MEAN_INFECTIOUS_PERIOD = 4.0
-
-# Experiment parameters
-# NUM_RUNS = 10
-SEED = 42
-# MAX_SIMULATION_DAYS = 365
+MEAN_LATENT_PERIOD = 0.9 # for Exposed state
+MEAN_PRESYMPTOMATIC_PERIOD = 0.7 # for Presymtomatic state
+MEAN_INFECTIOUS_PERIOD = 2 # for Infectious state
+STANDARD_DEVIATION = 0.5
 
 
 
 def main():
 
-    # create first network.
-    network1 = Network(NUM_HOUSEHOLDS,
+    # fixed network across all experiments.
+    network = Network(NUM_HOUSEHOLDS,
                        AVG_HOUSEHOLD_SIZE,
                        AVG_HOUSEHOLD_WEIGHT,
                        AVG_CONNECTIONS,
                        AVG_COMMUNITY_WEIGHT,
-                       SEED)
-
-
+                       NETWORK_SEED)
     #network1.visualize()
+
+    
+    # EXPERIMENT - test 5 different probabilities, 10(?) different seeds each (???).
+
+    probability_to_stay_home = 0.5
+    seed = 546
+    # create new disease_spread for each probability and seed.
+    disease_spread = DiseaseSpread(network,
+                                probability_to_stay_home,
+                                seed,
+                                MEAN_LATENT_PERIOD,
+                                MEAN_PRESYMPTOMATIC_PERIOD,
+                                MEAN_INFECTIOUS_PERIOD,
+                                STANDARD_DEVIATION,
+                                BASE_TRANSMISSION_PROBABILITY)
+    total_time = disease_spread.get_total_sim_time()
+
+    print("Disease spread time: " + str(total_time))
+
 
 
 if __name__ == "__main__":

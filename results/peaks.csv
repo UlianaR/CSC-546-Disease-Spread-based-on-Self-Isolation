@@ -1,6 +1,6 @@
-isolation_probability,peak_day,peak_new_cases,duration_days
-0,9,692,17
-0.25,10,656,19
-0.5,11,599,21
-0.75,12,484,24
-1,15,401,29
+isolation_probability,peak_day,peak_new_cases,duration_days,total_infected
+0,9,692,17,2417
+0.25,10,656,19,2416
+0.5,11,599,21,2414
+0.75,12,484,24,2399
+1,15,401,29,2355

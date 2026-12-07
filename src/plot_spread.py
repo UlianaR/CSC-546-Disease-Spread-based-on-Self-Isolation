@@ -45,7 +45,7 @@ def main():
         daily = csv.writer(daily_file)
         peaks = csv.writer(peak_file)
         daily.writerow(["isolation_probability", "day", "new_cases", "active_cases"])
-        peaks.writerow(["isolation_probability", "peak_day", "peak_new_cases", "duration_days"])
+        peaks.writerow(["isolation_probability", "peak_day", "peak_new_cases", "duration_days", "total_infected"])
         for probability in PROBABILITIES:
             print(f"Simulating {probability:.0%} isolation...", flush=True)
             run = RecordedSpread(deepcopy(network), probability, SEED,
@@ -54,8 +54,8 @@ def main():
                                  config.BASE_TRANSMISSION_PROBABILITY)
             daily.writerows((probability, *row) for row in run.daily)
             day, count, _ = max(run.daily, key=lambda row: row[1])
-            peaks.writerow([probability, day, count, run.get_total_sim_time()])
             days, cases, _ = zip(*run.daily)
+            peaks.writerow([probability, day, count, run.get_total_sim_time(), sum(cases)])
             line, = ax.plot(days, cases, label=f"{probability:.0%} (day {day})")
             ax.scatter(day, count, color=line.get_color(), zorder=3)
     ax.set(title="Daily new infections by self-isolation probability",

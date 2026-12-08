@@ -1,5 +1,7 @@
 # CSC-546-Disease-Spread-based-on-Self-Isolation
 
+![Daily new infections by self-isolation probability](results/spread_curves.png)
+
 ## Running the simulation on Windows
 
 Open PowerShell in the project folder (the folder containing this README).

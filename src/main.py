@@ -31,14 +31,14 @@ def main():
                        AVG_CONNECTIONS,
                        AVG_COMMUNITY_WEIGHT,
                        NETWORK_SEED)
-    #network1.visualize()
+    #network.visualize() #for smaller number of households
 
     
     # EXPERIMENT - test 5 different probabilities, 10(?) different seeds each (???).
 
     # the probability of staying home (not going to work) for the experiment.
     # 0%
-    probability_to_stay_home = 0
+    probability_to_stay_home = 0.5
     # 25%
     # probability_to_stay_home = 0.25
     # # 50%

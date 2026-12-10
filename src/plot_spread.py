@@ -29,12 +29,6 @@ class RecordedSpread(DiseaseSpread):
         self.daily = [(0, 1, self.num_sick)]
         self.new_cases = 0
 
-    def get_prob_of_getting_sick(self, node):
-        # Sum the same edge contributions in network order, visiting only neighbors.
-        return sum(self.base_transmission_probability * edge.weight
-                   for neighbor, edge in self.contacts[node]
-                   if self.is_infectious(node, neighbor))
-
     def updateState(self, node):
         susceptible = node.state == DiseaseState.SUSCEPTIBLE
         changed_edges = super().updateState(node)

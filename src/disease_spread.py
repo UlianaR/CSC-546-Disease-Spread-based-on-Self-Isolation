@@ -65,6 +65,7 @@ class DiseaseSpread:
 
 
 
+
     # determine if current node is infectious
     # node iteration is done over a sorted node list.
     # if curr_node comes after check_node, then use check_node's previous status as it has already
@@ -104,7 +105,7 @@ class DiseaseSpread:
     def get_prob_of_getting_sick(self, node):
         all_edges = self.network.edges
 
-        # get all edges connected to the node where 
+        # get all edges connected to the node that are P or I.
         edges = [
             edge for edge in all_edges
             if (((edge.node1 == node)
@@ -113,12 +114,16 @@ class DiseaseSpread:
                  and (self.is_infectious(node, edge.node1))))
         ]   
 
-        probability = 0
+        # compute the probability of the current not getting infected in a full day.
+        # see report for a more detailed derivation of this computation.
+        prob_of_no_infection_in_a_day = 1
+        prob_of_no_infection_in_an_hour = 1 - self.base_transmission_probability
         for edge in edges:
-            probability += self.base_transmission_probability * edge.weight
+            prob_of_no_infection_in_a_day = prob_of_no_infection_in_a_day * (prob_of_no_infection_in_an_hour**edge.weight)
 
+        prob_infection_in_a_day = 1 - prob_of_no_infection_in_a_day
 
-        return probability
+        return prob_infection_in_a_day
 
         
 

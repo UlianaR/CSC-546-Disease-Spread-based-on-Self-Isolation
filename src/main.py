@@ -38,7 +38,7 @@ def main():
 
     # the probability of staying home (not going to work) for the experiment.
     # 0%
-    probability_to_stay_home = 0
+    probability_to_stay_home = 0.5
     # 25%
     # probability_to_stay_home = 0.25
     # # 50%

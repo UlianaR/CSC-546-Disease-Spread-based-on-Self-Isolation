@@ -21,6 +21,7 @@ class Node:
 
 
 
+
     # change node from state S to state E.
     def set_S_to_E(self, shape, scale, sim_time):
         self.state = DiseaseState.EXPOSED

@@ -1,0 +1,6 @@
+isolation_probability,seed,peak_day,peak_new_cases,duration_days,total_infected
+0,553,10,765,19,2417
+0.25,553,12,642,21,2415
+0.5,553,12,579,23,2417
+0.75,553,16,526,27,2402
+1,553,15,385,30,2365

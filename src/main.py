@@ -36,7 +36,18 @@ def main():
     
     # EXPERIMENT - test 5 different probabilities, 10(?) different seeds each (???).
 
-    probability_to_stay_home = 0.5
+    # the probability of staying home (not going to work) for the experiment.
+    # 0%
+    probability_to_stay_home = 0
+    # 25%
+    # probability_to_stay_home = 0.25
+    # # 50%
+    # probability_to_stay_home = 0.5
+    # # 75%
+    # probability_to_stay_home = 0.75
+    # # 100%
+    # probability_to_stay_home = 1
+
     seed = 546
     # create new disease_spread for each probability and seed.
     disease_spread = DiseaseSpread(network,

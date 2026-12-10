@@ -108,67 +108,79 @@ class Network:
 
 
     # visualize network.
+    
     def visualize(self):
 
-        fig, ax = plt.subplots(figsize=(12, 10))
+        fig, ax = plt.subplots(figsize=(9, 7))
 
-        # Assign a position to each household.
-        num_households = len(self.households)
+        # Compact positions for the household centres.
+        household_centres = [
+            (0, 0),
+            (3.5, 0),
+            (1.75, 3.0)
+        ]
 
         household_positions = {}
 
         for i, household_id in enumerate(self.households):
+            household_positions[household_id] = household_centres[i % 3]
 
-            angle = 2 * np.pi * i / num_households
-
-            household_positions[household_id] = (
-                10 * np.cos(angle),
-                10 * np.sin(angle)
-            )
-
-        # Assign a position to each individual.
+        # Position individual members close to their household centre.
         node_positions = {}
 
         for household_id, household in self.households.items():
 
             center_x, center_y = household_positions[household_id]
-
             num_members = len(household.members)
 
             for i, node in enumerate(household.members):
 
                 angle = 2 * np.pi * i / num_members
 
-                x = center_x + 0.8 * np.cos(angle)
-                y = center_y + 0.8 * np.sin(angle)
+                x = center_x + 0.35 * np.cos(angle)
+                y = center_y + 0.35 * np.sin(angle)
 
                 node_positions[node] = (x, y)
 
-        # Draw edges.
+        # Draw community edges first so household edges and nodes
+        # remain visually prominent.
         for edge in self.edges:
 
-            x1, y1 = node_positions[edge.node1]
-            x2, y2 = node_positions[edge.node2]
+            if edge.node1.id[0] != edge.node2.id[0]:
+
+                x1, y1 = node_positions[edge.node1]
+                x2, y2 = node_positions[edge.node2]
+
+                ax.annotate(
+                    "",
+                    xy=(x2, y2),
+                    xytext=(x1, y1),
+                    arrowprops=dict(
+                        arrowstyle="-",
+                        color="#555555",
+                        linewidth=1.2,
+                        alpha=0.45,
+                        connectionstyle="arc3,rad=0.12"
+                    )
+                )
+
+        # Draw household edges.
+        for edge in self.edges:
 
             if edge.node1.id[0] == edge.node2.id[0]:
-                # Household connection.
+
+                x1, y1 = node_positions[edge.node1]
+                x2, y2 = node_positions[edge.node2]
+
                 ax.plot(
                     [x1, x2], [y1, y2],
-                    color="blue",
-                    linewidth=0.8,
-                    alpha=0.5
+                    color="#2878B5",
+                    linewidth=2,
+                    alpha=0.85,
+                    zorder=2
                 )
 
-            else:
-                # Community connection.
-                ax.plot(
-                    [x1, x2], [y1, y2],
-                    color="orange",
-                    linewidth=0.8,
-                    alpha=0.4
-                )
-
-        # Draw nodes, using a different color for each household.
+        # Draw nodes.
         for household_id, household in self.households.items():
 
             x = [node_positions[n][0] for n in household.members]
@@ -176,15 +188,26 @@ class Network:
 
             ax.scatter(
                 x, y,
-                s=50,
-                label=f"Household {household_id}"
+                s=130,
+                label=f"Household {household_id}",
+                edgecolors="black",
+                linewidths=0.8,
+                zorder=3
             )
 
-        ax.set_title("Population Contact Network")
+        ax.set_title("Population Contact Network", fontsize=15)
+        ax.legend(title="Households", loc="upper right")
         ax.axis("off")
+        ax.margins(0.15)
 
-        plt.savefig("network_visualization.png", dpi=300, bbox_inches="tight")
+        plt.savefig(
+            "network_visualization.png",
+            dpi=300,
+            bbox_inches="tight"
+        )
+
         plt.close()
+
 
 
 

@@ -2,9 +2,9 @@ from network import Network
 from disease_spread import DiseaseSpread
 
 # Network parameters
-NUM_HOUSEHOLDS = 1000 # default: 1000
-AVG_HOUSEHOLD_SIZE = 2.4 # default: 2.4
-AVG_CONNECTIONS = 12 # default: 12
+NUM_HOUSEHOLDS = 3 # default: 1000
+AVG_HOUSEHOLD_SIZE = 2 # default: 2.4
+AVG_CONNECTIONS = 3 # default: 12
 NETWORK_SEED = 42
 
 # Contact parameters
@@ -31,7 +31,7 @@ def main():
                        AVG_CONNECTIONS,
                        AVG_COMMUNITY_WEIGHT,
                        NETWORK_SEED)
-    #network1.visualize()
+    #network.visualize() #for smaller number of households
 
     
     # EXPERIMENT - test 5 different probabilities, 10(?) different seeds each (???).

@@ -1,18 +1,25 @@
 # CSC 546 Project: The Impact of Self-Isolation on Influenza-like Disease Spread
 **Group Members:** Alicia Kim and Uliana Ryazanova
 
-## Running the simulation on Windows
+## Running the simulation
 
-Open terminal in the project folder (the folder containing this README).
+Open a terminal in the folder containing this README. Use the commands for your operating system.
 
 ### First-time setup
 
-If the project already has a configured `.venv`, skip to the run commands. Otherwise, create the environment and install the dependencies:
+If you already installed the dependencies in this virtual environment, go to **Run Simulation**. If the environment exists but dependencies are missing, skip the creation command and run the install command.
 
-**Windows (PowerShell):**
+**Windows (Command Prompt or PowerShell)**
 
 ```powershell
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+If the Windows install command reports `No module named pip`, install pip in the same environment and retry:
+
+```cmd
+.\.venv\Scripts\python.exe -m ensurepip --upgrade
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
@@ -27,7 +34,7 @@ python3 -m venv .venv
 ### Run Simulation
 Note that the simulation may take a few minutes to run.
 
-**Windows (PowerShell):**
+**Windows (Command Prompt or PowerShell)**
 
 ```powershell
 .\.venv\Scripts\python.exe .\src\plot_spread.py

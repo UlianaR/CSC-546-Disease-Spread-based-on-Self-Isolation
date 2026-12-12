@@ -1,6 +1,5 @@
-# CSC-546-Disease-Spread-based-on-Self-Isolation
-
-![Daily new infections by self-isolation probability](results/spread_curves.png)
+# CSC 546 Project: The Impact of Self-Isolation on Influenza-like Disease Spread
+Alicia Kim, Uliana Ryazanova
 
 ## Running the simulation on Windows
 
@@ -34,3 +33,7 @@ This script runs independently and compares 0%, 25%, 50%, 75%, and 100% self-iso
 - `spread_curves.png` plots daily new infections and marks the first day each curve reaches its peak.
 - `peaks.csv` lists the peak day, peak number of new infections, and total duration in days for each probability.
 - `daily_cases.csv` lists new and active cases by day for each probability.
+
+
+
+![Daily new infections by self-isolation probability](results/spread_curves.png)

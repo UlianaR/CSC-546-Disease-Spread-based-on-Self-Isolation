@@ -14,7 +14,7 @@ If the project already has a configured `.venv`, skip to the run commands. Other
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-
+```
 
 **macOS / Linux:**
 

@@ -44,6 +44,7 @@ This script runs independently and compares 0%, 25%, 50%, 75%, and 100% self-iso
 - `spread_curves.png` plots daily new infections and marks the first day each curve reaches its peak.
 - `peaks.csv` lists the peak day, peak number of new infections, and total duration in days for each probability.
 - `daily_cases.csv` lists new and active cases by day for each probability.
+- `summary.csv` summary statistics implemented in our report.
 
 
 

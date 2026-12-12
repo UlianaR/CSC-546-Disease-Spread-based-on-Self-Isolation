@@ -1,5 +1,5 @@
 # CSC 546 Project: The Impact of Self-Isolation on Influenza-like Disease Spread
-Alicia Kim, Uliana Ryazanova
+Group members: Alicia Kim, Uliana Ryazanova
 
 ## Running the simulation on Windows
 

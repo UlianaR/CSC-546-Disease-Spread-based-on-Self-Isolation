@@ -31,7 +31,8 @@ python3 -m venv .venv
 ```
 
 
-### Run Simulation
+### Run Simulation Script
+The simulation script is plot_spread.py
 Note that the simulation may take a few minutes to run.
 
 **Windows (Command Prompt or PowerShell)**
@@ -46,11 +47,14 @@ Note that the simulation may take a few minutes to run.
 .venv/bin/python src/plot_spread.py
 ```
 
-This script runs independently and compares 0%, 25%, 50%, 75%, and 100% self-isolation. It saves the following files in `results/`:
+## Generated Data and Results
+
+The plot_spread script runs independently and compares 0%, 25%, 50%, 75%, and 100% self-isolation. It saves the following files in `results/`:
 
 - `spread_curves.png` plots daily new infections and marks the first day each curve reaches its peak.
 - `peaks.csv` lists the peak day, peak number of new infections, and total duration in days for each probability.
 - `daily_cases.csv` lists new and active cases by day for each probability.
+- `summary.csv` summary statistics implemented in our report.
 
 
 

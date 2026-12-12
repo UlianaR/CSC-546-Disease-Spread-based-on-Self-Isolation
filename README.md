@@ -1,31 +1,42 @@
 # CSC 546 Project: The Impact of Self-Isolation on Influenza-like Disease Spread
-Group members: Alicia Kim, Uliana Ryazanova
+**Group Members:** Alicia Kim and Uliana Ryazanova
 
 ## Running the simulation on Windows
 
-Open PowerShell in the project folder (the folder containing this README).
+Open terminal in the project folder (the folder containing this README).
 
 ### First-time setup
 
 If the project already has a configured `.venv`, skip to the run commands. Otherwise, create the environment and install the dependencies:
 
+**Windows (PowerShell):**
+
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy scipy matplotlib
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+
+**macOS / Linux:**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-### Run a single simulation
 
-```powershell
-.\.venv\Scripts\python.exe .\src\main.py
-```
+### Run Simulation
+Note that the simulation may take a few minutes to run.
 
-The terminal prints the number of simulated days from the initial infection until no active cases remain.
-
-### Compare self-isolation probabilities
+**Windows (PowerShell):**
 
 ```powershell
 .\.venv\Scripts\python.exe .\src\plot_spread.py
+```
+
+**macOS / Linux:**
+
+```bash
+.venv/bin/python src/plot_spread.py
 ```
 
 This script runs independently and compares 0%, 25%, 50%, 75%, and 100% self-isolation. It saves the following files in `results/`:

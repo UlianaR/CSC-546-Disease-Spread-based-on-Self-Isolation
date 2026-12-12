@@ -9,7 +9,7 @@ import numpy as np
 from scipy.stats import t
 
 import matplotlib.pyplot as plt
-import main as config
+import sim_config as config
 from disease_spread import DiseaseSpread
 from disease_states import DiseaseState
 from network import Network
